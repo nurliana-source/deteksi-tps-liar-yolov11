@@ -1,8 +1,9 @@
 import cv2
 from ultralytics import YOLO
 
+
 # URL RTSP kamera Tapo C500
-rtsp_url = "rtsp://Nurliana:informatika123@10.244.206.132:554/stream1"
+rtsp_url = os.getenv("RTSP_URL", "rtsp://USERNAME:PASSWORD@IP_KAMERA:554/stream1")
 
 # Load model YOLOv8 (gunakan best.pt kalau sudah dilatih)
 model = YOLO("best.pt")  # atau "yolov8n.pt" untuk model default
