@@ -4,9 +4,9 @@ import time
 import requests
 from datetime import datetime
 
-# Konfigurasi Telegram
-TELEGRAM_TOKEN = "8588812937:AAHrg5iQ3IZ2e0biq81BMfY61Nzj6OfnrOQ"  # Token asli dari BotFather
-CHAT_ID = "ISI_CHAT_ID_KAMU"  # Ganti dengan chat_id kamu atau grup target
+# Konfigurasi Telegram (diambil dari environment variable)
+TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN")
+CHAT_ID = os.getenv("CHAT_ID")
 
 # Folder penyimpanan gambar
 SAVE_FOLDER = "static/deteksi"
