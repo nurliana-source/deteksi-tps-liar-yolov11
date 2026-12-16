@@ -1,0 +1,7 @@
+flask
+flask-socketio
+pillow
+opencv-python
+ultralytics
+requests
+eventlet
