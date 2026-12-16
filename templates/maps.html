@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Peta Deteksi Sampah</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <style>
+    /* Tambahan styling status notifikasi */
+    #notif-status {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    .status-success {
+      color: green;
+    }
+    .status-failed {
+      color: red;
+    }
+    .status-waiting {
+      color: gray;
+    }
+  </style>
+</head>
+<body>
+  <!-- Splash Screen -->
+  <div id="splash">
+    <div class="splash-content">
+      <img src="/static/img/icon.png" alt="Logo" class="splash-logo">
+      <h2>🚀 YOLOv8 Deteksi Realtime</h2>
+      <p>Sedang memuat peta dan deteksi...</p>
+      <div class="progress-bar">
+        <div class="progress"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Konten utama -->
+  <div id="main-content" style="display:none;">
+    <h2>Peta Deteksi Sampah</h2>
+    <div style="display:flex; height:90vh;">
+      <!-- Peta -->
+      <div id="map"></div>
+
+      <!-- Sidebar -->
+      <div id="sidebar">
+        <h3>Riwayat Deteksi</h3>
+        <div class="stats">
+          <p>📊 Total Deteksi Hari Ini: <span id="total-deteksi">0</span></p>
+          <p>🔥 Confidence Tertinggi: <span id="max-confidence">0.00</span></p>
+        </div>
+        <ul id="deteksi-list"></ul>
+        <div id="notif-status">
+          📩 Status Notifikasi: <span id="notif-text" class="status-waiting">Menunggu...</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Library -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.5.4/socket.io.min.js"></script>
+
+  <script>
+    // Inisialisasi peta
+    const map = L.map('map').setView([-6.2, 106.8], 12);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    const socket = io();
+    let totalDeteksi = 0;
+    let maxConfidence = 0;
+
+    // Event deteksi baru
+    socket.on("new_detection", function(data) {
+      const deteksi = data[0];
+      const list = document.getElementById("deteksi-list");
+      const item = document.createElement("li");
+      item.textContent = `${deteksi.label} (confidence: ${deteksi.score.toFixed(2)})`;
+
+      // Tambahkan style sesuai confidence
+      if (deteksi.score >= 0.8) item.className = "high";
+      else if (deteksi.score >= 0.5) item.className = "medium";
+      else item.className = "low";
+
+      list.prepend(item);
+
+      // Tambahkan marker ke peta
+      if (deteksi.lat && deteksi.lng) {
+        L.marker([deteksi.lat, deteksi.lng])
+          .addTo(map)
+          .bindPopup(`${deteksi.label}<br>Confidence: ${deteksi.score.toFixed(2)}`);
+      }
+
+      // Update statistik
+      totalDeteksi++;
+      if (deteksi.score > maxConfidence) maxConfidence = deteksi.score;
+      document.getElementById("total-deteksi").textContent = totalDeteksi;
+      document.getElementById("max-confidence").textContent = maxConfidence.toFixed(2);
+
+      // Update status notifikasi (simulasi sukses)
+      const notifText = document.getElementById("notif-text");
+      notifText.textContent = "✅ Terkirim ke Telegram";
+      notifText.className = "status-success";
+
+      // Reset status setelah 5 detik
+      setTimeout(() => {
+        notifText.textContent = "Menunggu...";
+        notifText.className = "status-waiting";
+      }, 5000);
+    });
+
+    // Splash screen transition
+    window.addEventListener("load", function() {
+      setTimeout(function() {
+        document.getElementById("splash").style.display = "none";
+        document.getElementById("main-content").style.display = "block";
+      }, 2000);
+    });
+  </script>
+</body>
+</html>

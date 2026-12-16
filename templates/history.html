@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Riwayat Deteksi TPS Liar</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <h2>Riwayat Deteksi TPS Liar</h2>
+
+  <!-- Filter Tanggal -->
+  <form method="get" action="{{ url_for('history') }}">
+    <label for="date">Pilih Tanggal:</label>
+    <input type="date" id="date" name="date" value="{{ selected_date }}">
+    <button type="submit">Filter</button>
+    <a href="{{ url_for('history') }}">Reset</a>
+  </form>
+
+  <!-- Tabel Riwayat -->
+  <table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Label</th>
+        <th>Confidence</th>
+        <th>Lokasi</th>
+        <th>Timestamp</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% if detections %}
+        {% for deteksi in detections %}
+        <tr>
+          <td>{{ deteksi[0] }}</td>
+          <td>{{ deteksi[1] }}</td>
+          <td>{{ "%.2f"|format(deteksi[2]) }}</td>
+          <td>
+            <!-- Link ke Maps pakai koordinat -->
+            <a href="https://www.google.com/maps?q={{ deteksi[4] }},{{ deteksi[5] }}" target="_blank">
+              {{ deteksi[3] }}
+            </a>
+          </td>
+          <td>{{ deteksi[6] }}</td>
+        </tr>
+        {% endfor %}
+      {% else %}
+        <tr>
+          <td colspan="5">Tidak ada data untuk tanggal ini.</td>
+        </tr>
+      {% endif %}
+    </tbody>
+  </table>
+
+  <!-- Embed peta lokasi terakhir -->
+  {% if detections %}
+    <h3>Lokasi Terakhir</h3>
+    <iframe
+      width="600"
+      height="300"
+      style="border:0"
+      loading="lazy"
+      allowfullscreen
+      src="https://www.google.com/maps?q={{ detections[-1][4] }},{{ detections[-1][5] }}&output=embed">
+    </iframe>
+  {% endif %}
+
+  <p><a href="{{ url_for('index') }}">⬅ Kembali ke Dashboard</a></p>
+</body>
+</html>

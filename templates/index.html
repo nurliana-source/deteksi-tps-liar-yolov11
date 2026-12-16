@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Deteksi Realtime Kamera</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <h2>Deteksi Realtime Kamera</h2>
+
+  <!-- Streaming kamera -->
+  <img id="video" src="{{ url_for('video_feed') }}" width="640">
+
+  <!-- Hasil deteksi realtime -->
+  <h3>Hasil Deteksi Terbaru</h3>
+  <ul id="deteksi-list"></ul>
+
+  <!-- Lokasi kamera -->
+  <h3>Lokasi Kamera</h3>
+  <iframe
+    width="600"
+    height="300"
+    style="border:0"
+    loading="lazy"
+    allowfullscreen
+    src="https://www.google.com/maps?q={{ camera_coordinates }}&output=embed">
+  </iframe>
+
+  <!-- Script socket.io dan main.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.5.4/socket.io.min.js"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script>
+    const vapidPublicKey = "{{ vapid_public_key }}";
+  </script>
+</body>
+</html>

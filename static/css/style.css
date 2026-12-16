@@ -1,0 +1,172 @@
+/* ===== Global ===== */
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+  background-color: #f9f9f9;
+  color: #333;
+}
+
+h2, h3 {
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+button {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #2980b9;
+}
+
+/* ===== Video Section ===== */
+.video-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+#video {
+  border: 2px solid #ccc;
+  border-radius: 6px;
+  max-width: 640px;
+}
+
+#overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* ===== Status ===== */
+#status {
+  margin-left: 10px;
+  font-weight: bold;
+}
+
+.idle { color: gray; }
+.running { color: green; }
+
+/* ===== Hasil Deteksi ===== */
+#hasil-detek { margin-top: 20px; }
+
+#deteksi-list {
+  list-style: none;
+  padding: 0;
+}
+
+#deteksi-list li {
+  background: #ecf0f1;
+  margin-bottom: 6px;
+  padding: 6px;
+  border-radius: 4px;
+}
+
+/* ===== Maps Page ===== */
+#map {
+  flex: 3;
+  height: 100%;
+  border: 2px solid #ccc;
+  border-radius: 6px;
+}
+
+#sidebar {
+  flex: 1;
+  padding: 10px;
+  background: #fff;
+  border-left: 2px solid #ccc;
+  overflow-y: auto;
+}
+
+#sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+#sidebar li {
+  margin-bottom: 6px;
+  padding: 6px;
+  border-radius: 4px;
+}
+
+#sidebar li.high { border-left: 5px solid green; }
+#sidebar li.medium { border-left: 5px solid orange; }
+#sidebar li.low { border-left: 5px solid red; }
+
+/* ===== History Page ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+th {
+  background: #3498db;
+  color: white;
+}
+
+td, th {
+  padding: 8px;
+  text-align: center;
+  border: 1px solid #ccc;
+}
+
+tr:nth-child(even) { background: #f2f2f2; }
+
+/* ===== Card Deteksi ===== */
+#sidebar li {
+  background: #fdfdfd;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#sidebar li:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+#sidebar li.high { border-left: 5px solid #2ecc71; }
+#sidebar li.medium { border-left: 5px solid #f39c12; }
+#sidebar li.low { border-left: 5px solid #e74c3c; }
+
+/* ===== Link ke Maps ===== */
+#sidebar a {
+  color: #3498db;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+#sidebar a:hover { text-decoration: underline; }
+
+/* ===== Animasi Masuk ===== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#sidebar li { animation: fadeIn 0.4s ease-in; }
+
+/* ===== Statistik Ringkas ===== */
+.stats {
+  background: #ecf0f1;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #2c3e50;
+}
+
+/* ===== Responsif Sidebar ===== */
+@media (max-width: 768px) {
+  #sidebar {
+    width: 100%;
+    border-left: none;
+    border-top: 2px solid #ccc;
+  }
+
+  #map { height: 50vh; }
+}
